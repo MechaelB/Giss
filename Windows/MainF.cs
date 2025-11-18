@@ -32,9 +32,8 @@ namespace Giss
 
         public MainF()
         {
-            Connection connection = new Connection();
             Instance = this;
-            InitializeComponent();             
+            InitializeComponent();
         }
 
 

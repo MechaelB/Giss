@@ -45,7 +45,8 @@ namespace Giss
             SQLiteConnection conn = new SQLiteConnection("Data Source=users.db;Cache=Shared;Mode=ReadWriteCreate");
             conn.Open();
             SQLiteCommand cmd = conn.CreateCommand();
-            cmd.CommandText = $"SELECT Password FROM Users WHERE(Username = {txtb_login.Text} )";
+            cmd.CommandText = "SELECT Password FROM Users WHERE Username = @username";
+            cmd.Parameters.Add("@username", DbType.String).Value = txtb_login.Text;
             SQLiteDataReader reader = cmd.ExecuteReader();
             if (reader.HasRows)
             {

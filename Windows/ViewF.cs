@@ -23,6 +23,8 @@ namespace Giss
         public ViewF(double latitude, double longitude)
         {
             InitializeComponent();
+            this.latitude = latitude;
+            this.longitude = longitude;
         }
     }
 }

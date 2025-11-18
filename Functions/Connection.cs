@@ -75,7 +75,7 @@ namespace Giss.Functions
             string connectionString = $"Data Source={sourceString};Database=Passports;Trusted_Connection=True;";
             string sqlExpression = "SELECT  Latitude,Longitude  FROM Address";
 
-            SqlConnection connection = new SqlConnection(connectionString);
+            using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 await connection.OpenAsync();
 
@@ -109,7 +109,6 @@ namespace Giss.Functions
                 catch (Exception ex) { MessageBox.Show(ex.Message); }
                 finally
                 {
-                    connection.Close();
                     //gMapControl1.Overlays.Add(mainF.Boreholes);
                     gMapControl1.Update();
 
@@ -135,7 +134,7 @@ namespace Giss.Functions
 
             try
             {
-                SqlConnection connection = new SqlConnection(connectionString);
+                using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
 
@@ -145,7 +144,6 @@ namespace Giss.Functions
                     command.Parameters.Add(new SqlParameter("@Lat", latitude));
                     command.Parameters.Add(new SqlParameter("@Lng", longitude));
                     await command.ExecuteNonQueryAsync();
-                    connection.Close();
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }

@@ -20,6 +20,7 @@ namespace Giss
         public string sourceString;
         public List<string> controlsList = new List<string>();
         public List<string> imageList = new List<string>();
+        private ToolTip toolTip = new ToolTip();
 
         public CreateF()
         {
@@ -68,12 +69,10 @@ namespace Giss
 
             if (sender is Label)
             {
-                ToolTip toolTip = new ToolTip();
                 toolTip.SetToolTip(lb_aquifer,Ru.tt_aquifers);
             }
             else if (sender is TextBox)
             {
-                ToolTip toolTip = new ToolTip();
                 toolTip.SetToolTip(tb_aqiufers, Ru.tt_aquifers);
             }
         }
@@ -82,12 +81,10 @@ namespace Giss
         {
             if(sender is Label)
             {
-                ToolTip toolTip = new ToolTip();
                 toolTip.SetToolTip(lb_address, Ru.tt_address);
             }
             else if (sender is TextBox)
             {
-                ToolTip toolTip = new ToolTip();
                 toolTip.SetToolTip(tb_address, Ru.tt_address);
 
             }

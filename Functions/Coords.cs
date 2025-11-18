@@ -11,7 +11,7 @@ namespace Giss
             double minutes = Convert.ToDouble(parts[1]);
             double seconds = Convert.ToDouble(parts[2].Replace('.', ','));
 
-            return degrees + minutes / 60 + seconds / 3600; ;
+            return degrees + minutes / 60 + seconds / 3600;
         }
         static public string CoordsDDToDMS(double coordinate)
         {
