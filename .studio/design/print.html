@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Паспорт объекта — Скв. №14 — печатная форма (A4)</title>
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#111;--muted:#4A5560;--line:#9AA5B0;--primary:#174A6D}
+html{background:#6B7783}
+body{margin:0;font:10pt/1.4 "Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink)}
+.toolbar{position:sticky;top:0;background:#22303C;color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center;z-index:5;font-size:13px}
+.toolbar button{background:#1F5F8B;color:#fff;border:1px solid #6C93B0;border-radius:4px;padding:5px 14px;font:inherit;cursor:pointer}
+.toolbar span{opacity:.8}
+.sheet{width:210mm;height:297mm;margin:12px auto;background:#fff;padding:14mm 12mm 16mm 20mm;position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.45);break-after:page;page-break-after:always}
+.sheet:last-of-type{break-after:auto;page-break-after:auto}
+.foot{position:absolute;left:20mm;right:12mm;bottom:7mm;border-top:.5pt solid var(--line);padding-top:2mm;font-size:8pt;color:var(--muted);display:flex;justify-content:space-between}
+.runhead{display:flex;justify-content:space-between;font-size:8pt;color:var(--muted);border-bottom:.5pt solid var(--line);padding-bottom:2mm;margin-bottom:5mm}
+h1{font-size:19pt;margin:0 0 1mm;letter-spacing:.02em;color:var(--primary)}
+h2{font-size:11.5pt;margin:5mm 0 2mm;padding-bottom:1mm;border-bottom:1pt solid var(--primary);color:var(--primary);break-after:avoid}
+.org{font-size:9.5pt;text-align:center;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5mm}
+.title{text-align:center;border-top:2pt solid var(--primary);border-bottom:2pt solid var(--primary);padding:4mm 0;margin-bottom:3mm}
+.title .sub{font-size:12pt;color:var(--muted)}
+.title .name{font-size:16pt;font-weight:600;margin-top:2mm}
+table{border-collapse:collapse;width:100%;font-size:9pt}
+th,td{border:.5pt solid var(--line);padding:1.2mm 1.8mm;text-align:left;vertical-align:top}
+th{background:#EEF2F5;font-weight:600}
+table.kv th{width:42mm;background:#F5F7F9;font-weight:500;color:var(--muted)}
+tr{break-inside:avoid}
+.cols{display:grid;grid-template-columns:1fr 78mm;gap:5mm;align-items:start}
+.map{border:.5pt solid var(--line)} .map svg{display:block;width:100%;height:auto}
+.cap{font-size:8pt;color:var(--muted);margin-top:1mm}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:10mm;font-size:9.5pt}
+.sign .line{border-bottom:.6pt solid #000;height:9mm;margin-bottom:1mm}
+.sign small{color:var(--muted);font-size:8pt}
+.charts svg{width:100%;height:auto;border:.5pt solid var(--line);margin-bottom:1mm}
+.small{font-size:8pt} .small th,.small td{padding:.8mm 1.6mm}
+.note{font-size:8pt;color:var(--muted)}
+@media print{
+  html{background:#fff}
+  .toolbar{display:none}
+  .sheet{margin:0;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media screen and (max-width:230mm){.sheet{margin:8px 0;transform-origin:top left}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">Печать / сохранить в PDF</button><span>Формат A4, книжная ориентация, поля слева 20 мм (под подшивку). Проект печатной формы (Д-08), требует утверждения.</span></div>
+
+<!-- Стр. 1 -->
+<section class="sheet" id="p1">
+  <div class="org">[Наименование организации] · гидрогеологические изыскания · г. Алматы</div>
+  <div class="title"><div class="sub">ПАСПОРТ ОБЪЕКТА</div><div class="name">Эксплуатационная скважина № 14</div><div class="sub" style="font-size:10pt;margin-top:1mm">Скважина водоснабжения мкр. Достык · кадастровый № 20-313-045-014</div></div>
+  <h2>1. Реквизиты</h2>
+  <div class="cols">
+    <table class="kv">
+      <tr><th>Тип объекта</th><td>Эксплуатационная скважина</td></tr>
+      <tr><th>Номер / название</th><td>Скв. №14</td></tr>
+      <tr><th>Кадастровый номер</th><td>20-313-045-014</td></tr>
+      <tr><th>Статус</th><td>Действующий</td></tr>
+      <tr><th>Область, район</th><td>г. Алматы, Ауэзовский р-н</td></tr>
+      <tr><th>Населённый пункт</th><td>Алматы</td></tr>
+      <tr><th>Улица, участок</th><td>мкр. Достык, уч. 12/3</td></tr>
+      <tr><th>Заказчик</th><td>ТОО «Тау-Су»</td></tr>
+      <tr><th>Дата ввода</th><td>10.06.2019</td></tr>
+      <tr><th>Заметки</th><td>Скважина питьевого водоснабжения. Насос заменён в мае 2024 г.</td></tr>
+    </table>
+    <div>
+      <div class="map" id="miniMap"></div>
+      <div class="cap">Схема расположения. Масштаб ≈ 1 : 150 000. ● — объект, ○ — соседние объекты.</div>
+    </div>
+  </div>
+  <h2>2. Координаты</h2>
+  <table class="kv">
+    <tr><th>WGS84 (DD)</th><td id="c-dd"></td></tr>
+    <tr><th>WGS84 (Г°М′С″)</th><td id="c-dms"></td></tr>
+    <tr><th>СК-42 (система по умолчанию)</th><td id="c-sk"></td></tr>
+  </table>
+  <div class="note">Пересчёт в СК-42 выполнен по стандартным параметрам EPSG, точность порядка 1–3 м.</div>
+  <h2>3. Характеристики скважины</h2>
+  <table class="kv">
+    <tr><th>Глубина</th><td>52,0 м</td></tr>
+    <tr><th>Дата начала бурения</th><td>12.04.2019</td></tr>
+    <tr><th>Дата окончания бурения</th><td>02.06.2019</td></tr>
+    <tr><th>Водоносные горизонты</th><td>Четвертичный водоносный комплекс (38–46 м); неогеновый водоносный горизонт (46–52 м)</td></tr>
+  </table>
+  <h2>4. Текущие значения параметров</h2>
+  <table>
+    <tr><th>Параметр</th><th style="width:26mm">Значение</th><th style="width:22mm">Дата</th><th>Источник</th></tr>
+    <tr><td>Дебит</td><td><b>4,0 л/с</b></td><td>01.06.2025</td><td>ревизия от 01.06.2025</td></tr>
+    <tr><td>Статический уровень</td><td><b>12,3 м</b></td><td>01.06.2025</td><td>ревизия от 01.06.2025</td></tr>
+    <tr><td>Динамический уровень</td><td><b>18,7 м</b></td><td>01.06.2025</td><td>ревизия от 01.06.2025</td></tr>
+    <tr><td>pH</td><td><b>7,3</b></td><td>20.01.2026</td><td>анализ воды от 20.01.2026</td></tr>
+    <tr><td>Минерализация</td><td><b>0,64 г/л</b></td><td>20.01.2026</td><td>анализ воды от 20.01.2026</td></tr>
+  </table>
+  <div class="note" style="margin-top:2mm">Ревизия: последняя 01.06.2025, периодичность 365 дн., следующая 01.06.2026 — просрочена.</div>
+  <div class="foot"><span>Скв. №14 · паспорт объекта</span><span class="pg"></span></div>
+</section>
+
+<!-- Стр. 2 -->
+<section class="sheet" id="p2">
+  <div class="runhead"><span>Паспорт объекта · Эксплуатационная скважина № 14</span><span>Кад. № 20-313-045-014</span></div>
+  <h2 style="margin-top:0">5. Срез грунта и конструкция скважины</h2>
+  <div id="secSvg" style="text-align:center"></div>
+  <div class="note">Статический уровень 12,3 м и динамический 18,7 м — текущие значения паспорта. Конструкция действует с 14.05.2024 (замена насоса). ◆ — водоносный слой.</div>
+  <h2>Литологическая колонка</h2>
+  <table id="layers" class="small"><tr><th style="width:8mm">№</th><th style="width:22mm">Глубина, м</th><th style="width:36mm">Порода</th><th>Описание</th><th style="width:36mm">Водоносный горизонт</th></tr></table>
+  <h2>Конструкция</h2>
+  <table class="small">
+    <tr><th>Элемент</th><th>Интервал, м</th><th>Диаметр, мм</th><th>Примечание</th></tr>
+    <tr><td>Обсадная колонна</td><td>0,0–40,0</td><td>219</td><td></td></tr>
+    <tr><td>Обсадная колонна (хвостовик)</td><td>38,0–50,0</td><td>168</td><td></td></tr>
+    <tr><td>Фильтр</td><td>40,0–50,0</td><td>168</td><td>щелевой</td></tr>
+    <tr><td>Цементация затрубья</td><td>0,0–40,0</td><td>—</td><td></td></tr>
+    <tr><td>Насос</td><td>25,0 (установка)</td><td>—</td><td>ЭЦВ 6-10-110</td></tr>
+    <tr><td>Зумпф</td><td>50,0–52,0</td><td>168</td><td></td></tr>
+  </table>
+  <div class="foot"><span>Скв. №14 · паспорт объекта</span><span class="pg"></span></div>
+</section>
+
+<!-- Стр. 3 -->
+<section class="sheet" id="p3">
+  <div class="runhead"><span>Паспорт объекта · Эксплуатационная скважина № 14</span><span>Кад. № 20-313-045-014</span></div>
+  <h2 style="margin-top:0">6. История работ (за всё время, 10.06.2019 — 03.12.2026)</h2>
+  <table id="works" class="small"><tr><th style="width:20mm">Дата</th><th style="width:33mm">Вид работ</th><th style="width:30mm">Исполнители</th><th>Результат</th></tr></table>
+  <h2>7. Динамика параметров</h2>
+  <div class="charts"><div id="ch1"></div><div id="ch2"></div></div>
+  <div class="note">Пустая точка — запись, внесённая задним числом (01.04.2025): значение отражено в истории, текущим не стало.</div>
+  <div class="sign">
+    <div><div class="line"></div><small>Составил (должность, подпись, ФИО)</small></div>
+    <div><div class="line"></div><small>Проверил (должность, подпись, ФИО)</small></div>
+  </div>
+  <div style="margin-top:6mm;font-size:9pt">Дата формирования: <b>03.12.2026</b> · сформировал: Иванова Е. П. · система Giss</div>
+  <div class="foot"><span>Скв. №14 · паспорт объекта</span><span class="pg"></span></div>
+</section>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const p2=n=>String(n).padStart(2,'0');
+const D=(y,m,d)=>new Date(y,m-1,d);
+const fd=d=>p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear();
+const nf=(v,d=1)=>Number(v).toFixed(d).replace('.',',');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ROCKS=[
+ {c:'prs',n:'Почвенно-растительный слой',fill:'#BFA67E',st:'#4F6F2E',t:'<path d="M3 6l2 4 2-4M13 14l2 4 2-4M13 2l1.5 3 1.5-3M3 16l1.5 3 1.5-3" fill="none"/>'},
+ {c:'loam',n:'Суглинок',fill:'#E7CFA0',st:'#7A5E2B',t:'<path d="M2 5h8M12 15h6M2 15h6M12 5h6" fill="none"/>'},
+ {c:'supes',n:'Супесь',fill:'#F0E0B8',st:'#7A5E2B',t:'<path d="M2 5h7M11 15h7" fill="none"/><circle cx="15" cy="5" r=".9"/><circle cx="5" cy="15" r=".9"/>'},
+ {c:'clay',n:'Глина',fill:'#B8A68E',st:'#5E4E3A',t:'<path d="M0 5h20M0 10h20M0 15h20M0 20h20" fill="none"/>'},
+ {c:'sand',n:'Песок',fill:'#FBEFB0',st:'#8F6F1E',t:'<circle cx="4" cy="4" r=".9"/><circle cx="14" cy="8" r=".9"/><circle cx="8" cy="15" r=".9"/><circle cx="18" cy="18" r=".9"/><circle cx="2" cy="11" r=".9"/><circle cx="17" cy="2" r=".9"/>'},
+ {c:'gravel',n:'Гравий',fill:'#F2E5C4',st:'#6F5C30',t:'<circle cx="5" cy="5" r="2" fill="none"/><circle cx="15" cy="13" r="2" fill="none"/><circle cx="12" cy="4" r=".8"/><circle cx="4" cy="15" r=".8"/><circle cx="18" cy="5" r=".8"/>'},
+ {c:'cobble',n:'Галечник',fill:'#E6D9C2',st:'#6A5A42',t:'<circle cx="6" cy="6" r="4" fill="none"/><circle cx="16" cy="15" r="4" fill="none"/>'},
+ {c:'sandst',n:'Песчаник',fill:'#F0D79A',st:'#8A6215',t:'<circle cx="4" cy="4" r=".8"/><circle cx="14" cy="4" r=".8"/><circle cx="9" cy="14" r=".8"/><circle cx="19" cy="14" r=".8"/><path d="M0 9h6M10 19h6" fill="none"/>'}
+];
+const ROCK=Object.fromEntries(ROCKS.map(r=>[r.c,r]));
+const rockDefs=pre=>ROCKS.map(r=>`<pattern id="${pre}${r.c}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="${r.fill}"/><g stroke="${r.st}" fill="${r.st}" stroke-width="1">${r.t}</g></pattern>`).join('');
+const LAYERS=[[0,.8,'prs','Почвенно-растительный слой',''],[.8,4.5,'loam','Суглинок лёссовидный, твёрдый',''],[4.5,14,'cobble','Галечник с песчаным заполнителем',''],[14,22,'clay','Глина плотная, серо-бурая',''],[22,30,'supes','Супесь пылеватая',''],[30,38,'sand','Песок мелкозернистый',''],[38,46,'gravel','Гравий с галькой, водонасыщенный','Четвертичный водоносный комплекс'],[46,52,'sandst','Песчаник слабосцементированный','Неогеновый водоносный горизонт']];
+const ELEMS=[{kind:'casing',from:0,to:40,dia:219,par:''},{kind:'casing',from:38,to:50,dia:168,par:'хвостовик'},{kind:'filter',from:40,to:50,dia:168,par:'щелевой'},{kind:'cement',from:0,to:40,dia:0,par:''},{kind:'pump',from:25,to:25,dia:0,par:'ЭЦВ 6-10-110'},{kind:'sump',from:50,to:52,dia:168,par:''}];
+const STAT=12.3,DYN=18.7;
+
+/* Срез грунта (тот же алгоритм, что и в прототипе; в продукте SVG строит backend) */
+function sectionSVG(){
+  const bottom=52,step=5,maxD=55,ph=330,y0=30,k=ph/maxD,Y=d=>y0+d*k,W=520,cx=300;
+  const used=ROCKS.filter(r=>LAYERS.some(l=>l[2]===r.c));
+  const H=y0+ph+20+Math.ceil(used.length/3)*16+6,pre='pr-';
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" font-family="Segoe UI,Arial,sans-serif" font-size="10"><defs>${rockDefs(pre)}<pattern id="pr-cem" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#C9CDD2"/><path d="M0 6L6 0" stroke="#7A828A" stroke-width=".8"/></pattern></defs><rect width="${W}" height="${H}" fill="#fff"/>`;
+  s+=`<text x="48" y="14" font-weight="600">Литологическая колонка</text><text x="${cx-50}" y="14" font-weight="600">Конструкция</text><line x1="40" y1="${Y(0)}" x2="40" y2="${Y(maxD)}" stroke="#444"/><text x="4" y="${y0-6}">Глубина, м</text>`;
+  for(let d=0;d<=maxD;d++){const major=d%5===0;s+=`<line x1="${major?32:36}" y1="${Y(d)}" x2="40" y2="${Y(d)}" stroke="#444"/>`;if(major)s+=`<text x="30" y="${Y(d)+3.5}" text-anchor="end">${d}</text>`}
+  LAYERS.forEach(l=>{const y1=Y(l[0]),h=Y(l[1])-y1;s+=`<rect x="48" y="${y1}" width="62" height="${h}" fill="url(#${pre}${l[2]})" stroke="#333" stroke-width=".7"/>`;if(h>=11)s+=`<text x="114" y="${y1+h/2+3.5}" font-size="9">${esc(ROCK[l[2]].n.length>22?ROCK[l[2]].n.slice(0,21)+'…':ROCK[l[2]].n)}${l[4]?' ◆':''}</text>`;if(l[4])s+=`<rect x="44" y="${y1}" width="3" height="${h}" fill="#1E6FD9"/>`});
+  const wp=d=>Math.max(14,Math.min(46,d/219*34));
+  s+=`<rect x="${cx-24}" y="${Y(0)}" width="48" height="${Y(40)-Y(0)}" fill="url(#pr-cem)" stroke="#555" stroke-width=".6"/>`;
+  const labels=[];
+  ELEMS.filter(e=>e.kind==='casing').forEach(e=>{const w=wp(e.dia);s+=`<rect x="${cx-w/2}" y="${Y(e.from)}" width="${w}" height="${Y(e.to)-Y(e.from)}" fill="#fff" stroke="#111" stroke-width="2"/>`;labels.push({y:(Y(e.from)+Y(e.to))/2,t:`Обсадная ø${e.dia} мм, ${nf(e.from)}–${nf(e.to)} м`+(e.par?' ('+e.par+')':'')})});
+  ELEMS.filter(e=>e.kind==='filter').forEach(e=>{const w=wp(e.dia);s+=`<rect x="${cx-w/2}" y="${Y(e.from)}" width="${w}" height="${Y(e.to)-Y(e.from)}" fill="#fff" stroke="#111" stroke-width="1.5" stroke-dasharray="3 2"/>`;for(let d=e.from+.5;d<e.to;d+=.9)s+=`<path d="M${cx-w/2+3} ${Y(d)}h${w-6}" stroke="#111" stroke-width=".7"/>`;labels.push({y:(Y(e.from)+Y(e.to))/2,t:`Фильтр ø${e.dia} мм, ${nf(e.from)}–${nf(e.to)} м`})});
+  ELEMS.filter(e=>e.kind==='sump').forEach(e=>{const w=wp(e.dia);s+=`<rect x="${cx-w/2}" y="${Y(e.from)}" width="${w}" height="${Y(e.to)-Y(e.from)}" fill="#E8E8E8" stroke="#111" stroke-width="2"/>`;labels.push({y:Y(51),t:'Зумпф 50,0–52,0 м'})});
+  labels.push({y:Y(40)-5,t:'Цементация затрубья 0,0–40,0 м'});
+  s+=`<rect x="${cx-5}" y="${Y(STAT)}" width="10" height="${Y(52)-Y(STAT)}" fill="#6FB1E8" opacity=".55"/>`;
+  ELEMS.filter(e=>e.kind==='pump').forEach(e=>{const y=Y(e.from);s+=`<rect x="${cx-9}" y="${y-2}" width="18" height="30" rx="3" fill="#3D4B57" stroke="#000"/><path d="M${cx} ${Y(0)}V${y-2}" stroke="#3D4B57" stroke-width="2.5" stroke-dasharray="2 2"/>`;labels.push({y:y+12,t:`Насос ${e.par}, установка 25,0 м`})});
+  [[STAT,'#0B5CAD','',`стат. ${nf(STAT)} м`],[DYN,'#B3261E','5 3',`дин. ${nf(DYN)} м`]].forEach(l=>{const y=Y(l[0]);s+=`<path d="M48 ${y}H${cx+36}" stroke="${l[1]}" stroke-width="1.3" stroke-dasharray="${l[2]||'0'}"/><path d="M${cx-8} ${y-10}l8 10 8-10z" fill="${l[1]}" stroke="#fff" stroke-width=".7"/><text x="${cx+40}" y="${y+3.5}" fill="${l[1]}" font-weight="700">▼ ${l[3]}</text>`});
+  labels.sort((a,b)=>a.y-b.y);let last=-99;labels.forEach(l=>{const y=Math.max(l.y,last+12);last=y;s+=`<path d="M${cx+22} ${l.y}L${cx+34} ${y-3}" stroke="#777" stroke-width=".5"/><text x="${cx+36}" y="${y}" font-size="9">${esc(l.t)}</text>`});
+  s+=`<path d="M48 ${Y(52)}h62" stroke="#000" stroke-width="2"/><text x="114" y="${Y(52)+12}" font-weight="600">Забой 52,0 м</text>`;
+  let lx=48,ly=y0+ph+22,n=0;used.forEach(r=>{s+=`<rect x="${lx}" y="${ly-8}" width="20" height="11" fill="url(#${pre}${r.c})" stroke="#333" stroke-width=".6"/><text x="${lx+24}" y="${ly+1}" font-size="9">${esc(r.n)}</text>`;lx+=165;if(++n%3===0){lx=48;ly+=16}});
+  return s+'</svg>';
+}
+$('#secSvg').innerHTML=sectionSVG();
+$('#layers').insertAdjacentHTML('beforeend',LAYERS.map((l,i)=>`<tr><td>${i+1}</td><td>${nf(l[0])}–${nf(l[1])}</td><td><svg width="16" height="9" style="vertical-align:middle;border:.5pt solid #555"><defs>${rockDefs('t'+i+'-').split('<pattern').filter(x=>x.includes('id="t'+i+'-'+l[2]+'"')).map(x=>'<pattern'+x).join('')}</defs><rect width="16" height="9" fill="url(#t${i}-${l[2]})"/></svg> ${esc(ROCK[l[2]].n)}</td><td>${esc(l[3])}</td><td>${esc(l[4])}</td></tr>`).join(''));
+
+/* Работы */
+const WORKS=[
+ [D(2019,6,10),'Опытная откачка / ГИС','Касымов Д. Р.','Дебит 6,2 л/с, ст. ур. 12,0 м, дин. ур. 19,5 м. Откачка после бурения, 3 ступени.'],
+ [D(2020,5,20),'Ревизия / обследование','Омаров Е. С.','Дебит 5,8 л/с, ст. ур. 12,1 м, дин. ур. 19,2 м. Замечаний нет.'],
+ [D(2021,6,1),'Ревизия / обследование','Иванова Е. П.','Дебит 5,5 л/с, ст. ур. 12,2 м, дин. ур. 19,0 м.'],
+ [D(2022,6,14),'Лабораторный анализ воды','Иванова Е. П.','pH 7,4; минерализация 0,62 г/л. Протокол №412, превышений ПДК нет.'],
+ [D(2023,6,5),'Ревизия / обследование','Касымов Д. Р.','Дебит 5,2 л/с, ст. ур. 12,3 м, дин. ур. 18,9 м. Рекомендована замена насоса.'],
+ [D(2024,5,14),'Ремонт / замена оборудования','Омаров Е. С.','Замена насоса ЭЦВ 6-10-80 на ЭЦВ 6-10-110, установка 25 м (было 30 м). Конструкция обновлена.'],
+ [D(2025,3,1),'Ревизия / обследование','Иванова Е. П.','Дебит 5,0 л/с, ст. ур. 12,1 м, дин. ур. 18,4 м.'],
+ [D(2025,4,1),'Опытная откачка / ГИС','Иванова Е. П.','Дебит 6,0 л/с, ст. ур. 12,0 м, дин. ур. 18,2 м. Запись задним числом.'],
+ [D(2025,6,1),'Ревизия / обследование','Иванова Е. П.','Дебит 4,0 л/с, ст. ур. 12,3 м, дин. ур. 18,7 м. Рекомендован мониторинг.'],
+ [D(2026,1,20),'Лабораторный анализ воды','Иванова Е. П.','pH 7,3; минерализация 0,64 г/л; температура 9,8 °C. Протокол №27.'],
+ [D(2026,12,2),'Лабораторный анализ воды','Иванова Е. П.','Отбор проб для расширенного анализа, результаты ожидаются.']
+].reverse();
+$('#works').insertAdjacentHTML('beforeend',WORKS.map(w=>`<tr><td>${fd(w[0])}</td><td>${w[1]}</td><td>${w[2]}</td><td>${w[3]}</td></tr>`).join(''));
+
+/* Графики */
+function chart(series,o){
+  const w=640,h=o.h||150,m={l:42,r:12,t:12,b:26},from=D(2019,4,1).getTime(),to=D(2026,12,3).getTime();
+  const all=series.flatMap(s=>s.pts);let mn=Math.min(...all.map(p=>p[1])),mx=Math.max(...all.map(p=>p[1]));const pad=(mx-mn)*.15;mn-=pad;mx+=pad;
+  const X=d=>m.l+(d-from)/(to-from)*(w-m.l-m.r),Y=v=>o.inv?m.t+(v-mn)/(mx-mn)*(h-m.t-m.b):m.t+(1-(v-mn)/(mx-mn))*(h-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${w} ${h}" font-family="Segoe UI,Arial,sans-serif" font-size="10"><rect width="${w}" height="${h}" fill="#fff"/><text x="2" y="10" fill="#4A5560">${o.title}</text>`;
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${y}" y2="${y}" stroke="#E1E6EB"/><text x="${m.l-5}" y="${y+3.5}" text-anchor="end" fill="#4A5560">${nf(v)}</text>`}
+  for(let yr=2020;yr<=2026;yr++){const x=X(D(yr,1,1).getTime());s+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${h-m.b}" stroke="#EEF1F4"/><text x="${x}" y="${h-m.b+13}" text-anchor="middle" fill="#4A5560">${yr}</text>`}
+  s+=`<line x1="${m.l}" y1="${h-m.b}" x2="${w-m.r}" y2="${h-m.b}" stroke="#444"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${h-m.b}" stroke="#444"/>`;
+  series.forEach((se,si)=>{const ps=se.pts.slice().sort((a,b)=>a[0]-b[0]);s+=`<polyline fill="none" stroke="${se.c}" stroke-width="1.8" points="${ps.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;ps.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.3" fill="${p[2]?'#fff':se.c}" stroke="${se.c}" stroke-width="1.6"/>`});s+=`<text x="${w-m.r-150}" y="${14+si*12}" fill="${se.c}">— ${se.n}</text>`});
+  return s+'</svg>';
+}
+const T=(y,m,d)=>D(y,m,d).getTime();
+$('#ch1').innerHTML=chart([{n:'Дебит, л/с',c:'#1F5F8B',pts:[[T(2019,6,10),6.2],[T(2020,5,20),5.8],[T(2021,6,1),5.5],[T(2023,6,5),5.2],[T(2025,3,1),5.0],[T(2025,4,1),6.0,1],[T(2025,6,1),4.0]]}],{title:'Дебит, л/с'});
+$('#ch2').innerHTML=chart([{n:'Статический уровень, м',c:'#0B5CAD',pts:[[T(2019,6,10),12.0],[T(2020,5,20),12.1],[T(2021,6,1),12.2],[T(2023,6,5),12.3],[T(2025,3,1),12.1],[T(2025,4,1),12.0,1],[T(2025,6,1),12.3]]},{n:'Динамический уровень, м',c:'#B3261E',pts:[[T(2019,6,10),19.5],[T(2020,5,20),19.2],[T(2021,6,1),19.0],[T(2023,6,5),18.9],[T(2025,3,1),18.4],[T(2025,4,1),18.2,1],[T(2025,6,1),18.7]]}],{title:'Уровни воды, м (ось инвертирована: глубже — ниже)',inv:true});
+
+/* Координаты (приближённо; в продукте — PROJ) */
+const RAD=Math.PI/180;
+function tm(lat,lon,lon0,a,f,k0,fe){const n=f/(2-f),A=a/(1+n)*(1+n*n/4+n**4/64),e=Math.sqrt(f*(2-f));const al=[n/2-2*n*n/3+5*n**3/16,13*n*n/48-3*n**3/5,61*n**3/240];const ph=lat*RAD,dl=(lon-lon0)*RAD;const t=Math.sinh(Math.atanh(Math.sin(ph))-e*Math.atanh(e*Math.sin(ph)));const x0=Math.atan2(t,Math.cos(dl)),e0=Math.atanh(Math.sin(dl)/Math.sqrt(1+t*t));let xi=x0,et=e0;for(let j=1;j<=3;j++){xi+=al[j-1]*Math.sin(2*j*x0)*Math.cosh(2*j*e0);et+=al[j-1]*Math.cos(2*j*x0)*Math.sinh(2*j*e0)}return{E:fe+k0*A*et,N:k0*A*xi}}
+const LAT=43.2146,LON=76.9024;
+function dms(v,pos,neg){const s=v<0?neg:pos;v=Math.abs(v);let d=Math.floor(v),m=Math.floor((v-d)*60),sec=((v-d)*60-m)*60;return d+'°'+p2(m)+'′'+sec.toFixed(2).padStart(5,'0')+'″ '+s}
+$('#c-dd').textContent=nf(LAT,6)+'° с. ш., '+nf(LON,6)+'° в. д.';
+$('#c-dms').textContent=dms(LAT,'с. ш.','ю. ш.')+', '+dms(LON,'в. д.','з. д.');
+const z=Math.floor(LON/6)+1,sk=tm(LAT,LON,6*z-3,6378245,1/298.3,1,z*1e6+500000);
+$('#c-sk').textContent='зона '+z+': X '+nf(sk.N,2)+' м, Y '+nf(sk.E,2)+' м';
+
+/* Мини-карта расположения */
+(function(){
+  const W=1000,H=800,lon0=76.4,lonr=1.1,lat1=43.6,latr=.64;const P=(la,lo)=>[(lo-lon0)/lonr*W,(lat1-la)/latr*H];
+  const c=P(LAT,LON),vw=240,vh=190;
+  const near=[[43.2312,76.9301],[43.2005,76.8620],[43.2410,76.8700],[43.1900,76.9500],[43.2650,76.9100],[43.2200,76.9800]].map(p=>P(p[0],p[1]));
+  let s=`<svg viewBox="${c[0]-vw/2} ${c[1]-vh/2} ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg"><style>.bg *{vector-effect:non-scaling-stroke}</style><rect x="0" y="0" width="${W}" height="${H}" fill="#F1F2EE"/><g class="bg"><ellipse cx="500" cy="452" rx="92" ry="62" fill="#DDE1E5"/><g fill="none" stroke-linecap="round"><path d="M470 800C482 700 520 640 505 560S468 424 500 330" stroke="#8DB8D8" stroke-width="1.6"/><path d="M400 800C420 720 440 650 470 560" stroke="#8DB8D8" stroke-width="1.2"/><path d="M120 800L500 450L900 100" stroke="#8A94A0" stroke-width="2.6"/><path d="M120 800L500 450L900 100" stroke="#fff" stroke-width="1.4"/><path d="M0 478L1000 436" stroke="#8A94A0" stroke-width="2"/><path d="M0 478L1000 436" stroke="#fff" stroke-width="1"/><path d="M500 0V800" stroke="#B8BFC6" stroke-width="1.2"/><ellipse cx="500" cy="452" rx="100" ry="70" stroke="#8A94A0" stroke-width="1" stroke-dasharray="5 3"/></g></g>`;
+  near.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff" stroke="#333" stroke-width="1"/>`});
+  s+=`<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="none" stroke="#B3261E" stroke-width="1.2"/><circle cx="${c[0]}" cy="${c[1]}" r="5" fill="#B3261E" stroke="#fff" stroke-width="1.5"/><text x="${c[0]+9}" y="${c[1]-9}" font-size="9" font-family="Segoe UI,Arial" fill="#111" stroke="#fff" stroke-width="2.5" paint-order="stroke">Скв. №14</text><text x="${500-26}" y="${456}" font-size="9" font-family="Segoe UI,Arial" font-style="italic" fill="#4A5560">Алматы</text><path d="M${c[0]-vw/2+8} ${c[1]+vh/2-8}h40" stroke="#000" stroke-width="2"/><text x="${c[0]-vw/2+8}" y="${c[1]+vh/2-12}" font-size="7" font-family="Segoe UI,Arial">≈ 3 км</text></svg>`;
+  $('#miniMap').innerHTML=s;
+})();
+
+/* Нумерация страниц */
+document.querySelectorAll('.sheet').forEach((sh,i,all)=>{sh.querySelector('.pg').textContent='Лист '+(i+1)+' из '+all.length+' · сформировано 03.12.2026'});
+</script>
+</body>
+</html>
