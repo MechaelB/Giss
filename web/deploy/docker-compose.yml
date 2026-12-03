@@ -1,0 +1,70 @@
+# Продакшн-развёртывание. Установка: скопировать web/.env.example в web/.env, заполнить,
+# затем из web/deploy: docker compose up -d --build
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      POSTGRES_DB: giss
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d giss"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *default-logging
+    # порты наружу не публикуются
+
+  api:
+    build:
+      context: ../api
+    restart: unless-stopped
+    env_file: ../.env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - files:/data/files
+      - tiles:/data/tiles
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging: *default-logging
+    # порты наружу не публикуются
+
+  ui:
+    # Многоэтапная сборка: node собирает dist, итоговый образ caddy:2 (статика + прокси на api)
+    build:
+      context: ..
+      dockerfile: ui/Dockerfile
+    restart: unless-stopped
+    env_file: ../.env
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *default-logging
+
+volumes:
+  pgdata:
+  files:
+  tiles:
+  caddy_data:
+  caddy_config:

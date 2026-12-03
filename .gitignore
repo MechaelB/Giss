@@ -361,3 +361,11 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Giss web (web/)
+web/.env
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# node_modules/ и __pycache__/ уже указаны выше

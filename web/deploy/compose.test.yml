@@ -1,0 +1,33 @@
+# Тесты в docker: интеграционные тесты API против PostGIS.
+# Запуск из web/deploy: TEST_DB_PASSWORD=... docker compose -f compose.test.yml up --build --abort-on-container-exit api-tests
+# E2E-сервис Playwright добавляется отдельно, после появления UI-сценариев.
+
+services:
+  db-test:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: giss_test
+      POSTGRES_USER: giss_test
+      POSTGRES_PASSWORD: ${TEST_DB_PASSWORD:?задайте TEST_DB_PASSWORD}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U giss_test -d giss_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api-tests:
+    build:
+      context: ../api
+      args:
+        INSTALL_DEV: "1"
+    depends_on:
+      db-test:
+        condition: service_healthy
+    environment:
+      GISS_INTEGRATION: "1"
+      DATABASE_URL: postgresql+asyncpg://giss_test:${TEST_DB_PASSWORD:?задайте TEST_DB_PASSWORD}@db-test:5432/giss_test
+      FILES_DIR: /tmp/files
+      TILES_DIR: /tmp/tiles
+    command: ["python", "-m", "pytest", "tests/", "-q"]

@@ -1,0 +1,34 @@
+{$GISS_HOST:localhost} {
+	# Внутренний сертификат Caddy (корневой сертификат ставится на ПК один раз)
+	tls internal
+
+	encode zstd gzip
+
+	# Загрузка файлов: лимит 50 МБ + запас на multipart
+	request_body {
+		max_size 60MB
+	}
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		# blob: нужен maplibre (worker и тайлы); весь трафик same-origin (онлайн-тайлы идут через /tiles)
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle /tiles/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

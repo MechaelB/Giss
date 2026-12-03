@@ -61,3 +61,14 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Файлы, которые попадают в Docker-образы, — всегда LF
+*.sh        text eol=lf
+*.py        text eol=lf
+*.yml       text eol=lf
+*.toml      text eol=lf
+*.ini       text eol=lf
+*.mako      text eol=lf
+Dockerfile  text eol=lf
+Caddyfile   text eol=lf
+.env*       text eol=lf
